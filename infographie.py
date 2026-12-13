@@ -92,26 +92,23 @@ def band_title(y, num, text, color):
 MX = 90  # margin
 
 # ---------------------------------------------------------------- HEADER
-d.rectangle([0, 0, W, 300], fill=DARK)
-f = F(30, True)
-lab = "CM PSI  ·  SYNTHÈSE INFographie  ·  DIAPOS 23 · 24 · 26 · 27"
-d.text(((W - tlen(lab, f)) / 2, 52), lab, font=f, fill="#9FB2C1")
+d.rectangle([0, 0, W, 260], fill=DARK)
 f = F(88, True)
 t1 = "COLLABORATION"
 tot = tlen(t1, f) + tlen(" ou ", F(60, True, True)) + tlen("RÔLE PROPRE ?", f)
 x = (W - tot) / 2
-d.text((x, 118), t1, font=f, fill="#6FB4E8")
+d.text((x, 70), t1, font=f, fill="#6FB4E8")
 x += tlen(t1, f)
 f2 = F(60, True, True)
-d.text((x, 140), " ou ", font=f2, fill="#8DA2B3")
+d.text((x, 92), " ou ", font=f2, fill="#8DA2B3")
 x += tlen(" ou ", f2)
-d.text((x, 118), "RÔLE PROPRE ?", font=f, fill="#FFD34D")
+d.text((x, 70), "RÔLE PROPRE ?", font=f, fill="#FFD34D")
 f = F(34)
 sub = "Identifier · Formuler · Traiter les problèmes de santé — fiche pratique L2"
-d.text(((W - tlen(sub, f)) / 2, 238), sub, font=f, fill="#C9D6E0")
+d.text(((W - tlen(sub, f)) / 2, 190), sub, font=f, fill="#C9D6E0")
 
 # ---------------------------------------------------------------- BAND 1 : TRIER
-y = 340
+y = 300
 band_title(y, 1, "JE TRIE : le problème relève de qui ?", DARK)
 y += 130
 
@@ -317,32 +314,11 @@ t = "Actions sur rôle propre = PROJET DE SOINS DE L'INFIRMIER (rédigées sur d
 d.text(((W - tlen(t, f)) / 2, y + 55 - f.size / 2 - f.size * 0.12), t, font=f, fill="#FFD34D")
 y += 110
 
-# ---------------------------------------------------------------- BAND 4 : A RETENIR
-y += 40
-band_title(y, 4, "À RETENIR", DARK)
-y += 130
-items = [
-    ("Un problème peut être EN COLLABORATION ou SUR RÔLE PROPRE selon l'évolution de l'état de santé du patient.",
-     "Le classement d'un même problème peut varier d'un jour à l'autre : je réévalue à chaque prise de soins."),
-    ("Pour les problèmes du RÔLE PROPRE : aucune action sur prescription médicale dans le plan de soins relatif aux diagnostics infirmiers.",
-     "Les actions de rôle propre relèvent du projet de soins de l'IDE."),
-]
-f1, f2 = F(30, True), F(27)
-bh = 160
-for i, (t1, t2) in enumerate(items):
-    by = y + i * (bh + 24)
-    col = BLUE if i == 0 else YELLOW
-    rbox(MX, by, W - MX, by + bh, WHITE, outline=col, r=24, width=5)
-    rbox(MX + 26, by + bh / 2 - 34, MX + 94, by + bh / 2 + 34, col, r=17)
-    f = F(36, True)
-    d.text((MX + 60 - tlen(str(i + 1), f) / 2, by + bh / 2 - f.size / 2 - f.size * 0.12), str(i + 1), font=f, fill=WHITE)
-    yy = para(MX + 130, by + 26, t1, f1, DARK, W - 2 * MX - 200)
-    para(MX + 130, yy + 8, t2, f2, GREY, W - 2 * MX - 200)
-y += 2 * (bh + 24)
-
+y += 60
 f = F(24)
 t = "Synthèse établie d'après les diapositives 23, 24, 26 et 27 du CM PSI (février 2026 — promotion 2025-2028)."
-d.text(((W - tlen(t, f)) / 2, H - 90), t, font=f, fill="#9AA9B5")
+d.text(((W - tlen(t, f)) / 2, y), t, font=f, fill="#9AA9B5")
+img = img.crop((0, 0, W, y + 90))
 
 img.save("Infographie_RolePropre_Collaboration_PSI.png", dpi=(300, 300))
 img.save("Infographie_RolePropre_Collaboration_PSI.pdf", resolution=300)
